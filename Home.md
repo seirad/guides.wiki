@@ -1,4 +1,5 @@
 Welcome to my guides!
 
+[How to install RedHat Enterprise Linux ](https://github.com/seirad/guides/wiki/How-to-install-RedHat-Linux-8.x-9x.x-10.x-for-scientific-loads)
 [How to transfer files using Filezilla](https://github.com/seirad/guides/wiki/How-to-upload-and-download-files-from-FTP-(sftp,-FTPs)-using-Filezilla)
 
