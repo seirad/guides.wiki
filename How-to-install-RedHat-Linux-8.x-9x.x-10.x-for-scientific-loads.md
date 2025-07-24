@@ -49,6 +49,19 @@ Steps to install RedHat Enterprise Linux 10 on Hyper-V System (Microsoft Virtual
 * In Software Selection, select the Server with GUI and add some additional software for selected environment (File and Storage Server, Windows File Server, Legacy Unix Compatibility, Develpment Tools, Graphical Administration Tools, Scientific Support, System Tools)
 * Click Begin Installation.
 
+After the installation is finished and the system reboot, you can continue to configure the system by using ssh client to connect remotely using a lighter environment than the GUI. Otherwise, you can use the GUI.
+So, you can use [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to connect to the vm using the IP of the guest system.
+
+1) register the system with your RedHat Developer Subscription, as root user or using sudo type: 
+
+sudo subscription-manager register --username <username> --password <password> 
+
+2) update the system 
+
+sudo yum update -y
+
+
+
 
 
 
