@@ -60,6 +60,24 @@ sudo subscription-manager register --username <username> --password <password>
 
 sudo yum update -y
 
+3) Install the scientific Libraries that you need:
+* [szip](https://docs.hdfgroup.org/archive/support/doc_resource/SZIP/index.html)
+* [zlib](https://zlib.net/)
+* [HDF5 Group](https://www.hdfgroup.org/download-hdf5/source-code/)
+* [pnetcdf](https://parallel-netcdf.github.io/)
+* [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
+* [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
+* [NetCDF-CXX](https://github.com/Unidata/netcdf-cxx4/releases/)
+* [jasper](https://github.com/jasper-software/jasper/releases)
+* [libaec](https://github.com/MathisRosenhauer/libaec/releases)
+* [PROJ9](https://proj.org/en/stable/download.html)
+* [udunits](https://github.com/Unidata/UDUNITS-2/tags)
+* [fcm](https://metomi.github.io/fcm/doc/installation/)
+* [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
+* [nco](https://nco.sourceforge.net/#Source)
+
+
+
 
 
 
