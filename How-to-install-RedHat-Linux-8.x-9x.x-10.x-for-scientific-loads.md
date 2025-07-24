@@ -1,0 +1,59 @@
+
+Steps to Download RedHat Enterprise Linux 10
+
+1. Create a Red Hat Account: If you don't have one, visit the Red Hat website and sign up for a free personal account.
+
+2. Log in to the Red Hat Portal: Access the Red Hat Customer Portal or the [Red Hat Developer Portal](https://developers.redhat.com/).
+
+3. Navigate to Downloads: Find the download section for RHEL 10.
+
+4. Select the ISO: Choose the correct ISO image for your system's architecture (e.g., x86-64).
+
+5. Download: Initiate the download process.
+
+Steps to install RedHat Enterprise Linux 10 on Hyper-V System (Microsoft Virtualization Server)
+
+1. Open Hyper-V Manager
+2. Select New on action parto of the window
+3. Virtual Machine
+
+<img width="900" height="416" alt="image" src="https://github.com/user-attachments/assets/66e76221-70b8-475e-b5f2-bb0bbb32dbd8" />
+
+4. New Virtual Machine Wizard
+
+<img width="520" height="360" alt="image" src="https://github.com/user-attachments/assets/b819691f-059e-4ce7-a5d4-784883488db9" />
+
+* Specify Virtual Machine Name 
+* Specify Generation (prefer Generation 2)
+* Assign Startup Memory (if your host system has enough memory, assign 8192MB, otherwise 4096MB)
+* Configure Networking (Select a virtual switch with internet connectivity) 
+* Create a new virtual disk: Choose a name for the virtual disk name and the size. 200GB for Linux is enough.
+* Select the Installation Option to install the OS now from the appropriate image
+* Review your selections and click finish
+
+5. Before boot the new virtual machine, check the setting to uncheck "Enable Secure Boot" in Security Section and click ok
+
+<img width="500" height="156" alt="image" src="https://github.com/user-attachments/assets/f3d9bb7f-22b1-49ee-b99b-fe132b19475e" />
+
+6. Start the Virtual Machine and connect to virtual Console
+
+7. On boot screen of Linux image select "Install RedHat Enterprise Linux 10.0"
+<img width="500" height="165" alt="image" src="https://github.com/user-attachments/assets/9977ce25-d78a-4629-8c74-281701540c7c" />
+
+8. In installation process select English (United States)
+
+9. In installation summary, you have to configure:
+* Installation Destination, otherwise automatic partitioning is selected.
+* Configure root account password
+* Create a new user as the default user
+* In Software Selection, select the Server with GUI and add some additional software for selected environment (File and Storage Server, Windows File Server, Legacy Unix Compatibility, Develpment Tools, Graphical Administration Tools, Scientific Support, System Tools)
+* Click Begin Installation.
+
+
+
+
+
+
+
+
+
