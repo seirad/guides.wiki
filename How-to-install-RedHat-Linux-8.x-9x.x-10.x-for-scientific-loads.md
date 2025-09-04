@@ -60,7 +60,19 @@ sudo subscription-manager register --username <username> --password <password>
 
 sudo yum update -y
 
-3) Install the scientific Libraries that you need:
+3) enable codeready repo for extra scientific libs
+subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
+yum update -y
+
+4) install extra repo from fedora project EPEL RELEASE Repo
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
+yum update -y
+
+5) install extra libs for scientific requirements
+yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++  cmake sqlite3 libtiff libtiff-devel curl curl-devel jasper numpy openmpi openmpi-devel
+
+
+6) Install the scientific Libraries that you need:
 * [szip](https://docs.hdfgroup.org/archive/support/doc_resource/SZIP/index.html)
 * [zlib](https://zlib.net/)
 * [HDF5 Group](https://www.hdfgroup.org/download-hdf5/source-code/)
