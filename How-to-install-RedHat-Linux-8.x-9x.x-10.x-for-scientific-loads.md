@@ -73,18 +73,37 @@ yum update -y
 
 5) install extra libs for scientific requirements
 
-yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite3 libtiff libtiff-devel curl curl-devel jasper numpy openmpi openmpi-devel
+* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite3 libtiff libtiff-devel curl curl-devel jasper numpy openmpi openmpi-devel
+* add this lines in your account .bash_profile file or in /etc/profile for the system
+
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64/:/usr/lib64/:/usr/lib/:/usr/lib64/openmpi/lib/
+export PATH=$PATH:/usr/lib64/openmpi/bin:/usr/bin/:/etc/fcm/bin:/usr/local/bin:/etc/rose/bin
+export CC=mpicc
+export CXX=mpicxx
+export FC=mpif90
+export F77=mpif77
+export CFLAGS='-O2 -fPIC'
+export LDFLAGS='-L/usr/lib64/openmpi/lib -L/usr/local/lib -L/usr/lib64 -L/usr/lib'
+export CPPFLAGS='-I/usr/include -I/usr/local/include -I/usr/include/openmpi-x86_64'
+export FFLAGS="-w -fallow-argument-mismatch"
+export DIR_DCW=/etc/dcw-gmt
+export PSM3_HAL=loopback
+export PSM3_DEVICES='self,shm'
+source /usr/local/cdoCompletion.bash
+
 
 
 6) Install the scientific Libraries that you need:
 
 * [szip](https://docs.hdfgroup.org/archive/support/doc_resource/SZIP/index.html)
 > ./configure --prefix=/usr/local
-> make
-> make install
 
 * [zlib](https://zlib.net/)
+> ./configure --prefix=/usr/local
+
 * [HDF5 Group](https://www.hdfgroup.org/download-hdf5/source-code/)
+> ./configure --prefix=/usr/local --enable-parallel --enable-hl --enable-fortran --with-zlib=/usr/local --with-szlib=/usr/local
+
 * [pnetcdf](https://parallel-netcdf.github.io/)
 * [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
 * [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
@@ -96,16 +115,6 @@ yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind s
 * [fcm](https://metomi.github.io/fcm/doc/installation/)
 * [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
 * [nco](https://nco.sourceforge.net/#Source)
-
-
-
-
-
-
-
-
-
-
 
 
 
