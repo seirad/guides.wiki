@@ -105,6 +105,9 @@ source /usr/local/cdoCompletion.bash
 > ./configure --prefix=/usr/local --enable-parallel --enable-hl --enable-fortran --with-zlib=/usr/local --with-szlib=/usr/local
 
 * [pnetcdf](https://parallel-netcdf.github.io/)
+> ./configure --prefix=/usr/local
+
+
 * [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
 * [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
 * [NetCDF-CXX](https://github.com/Unidata/netcdf-cxx4/releases/)
