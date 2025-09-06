@@ -73,7 +73,7 @@ yum update -y
 
 5) install extra libs for scientific requirements
 
-* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite3 libtiff libtiff-devel curl curl-devel jasper numpy openmpi openmpi-devel
+* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite3 libtiff libtiff-devel curl curl-devel libxml2 libxml2-devel jasper numpy openmpi openmpi-devel
 * add this lines in your account .bash_profile file or in /etc/profile for the system
 
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64/:/usr/lib64/:/usr/lib/:/usr/lib64/openmpi/lib/
