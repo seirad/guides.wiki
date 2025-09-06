@@ -73,7 +73,7 @@ yum update -y
 
 5) install extra libs for scientific requirements
 
-* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite3 libtiff libtiff-devel curl curl-devel libxml2 libxml2-devel jasper numpy openmpi openmpi-devel
+* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite sqlite-devel libtiff libtiff-devel curl curl-devel libxml2 libxml2-devel jasper expat expat-devel libpng libpng-devel pango pango-devel numpy openmpi openmpi-devel
 * add this lines in your account .bash_profile file or in /etc/profile for the system
 
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64/:/usr/lib64/:/usr/lib/:/usr/lib64/openmpi/lib/
@@ -85,6 +85,7 @@ export F77=mpif77
 export CFLAGS='-O2 -fPIC'
 export LDFLAGS='-L/usr/lib64/openmpi/lib -L/usr/local/lib -L/usr/lib64 -L/usr/lib'
 export CPPFLAGS='-I/usr/include -I/usr/local/include -I/usr/include/openmpi-x86_64'
+export HDF5_PLUGIN_PATH=/usr/local
 export FFLAGS="-w -fallow-argument-mismatch"
 export DIR_DCW=/etc/dcw-gmt
 export PSM3_HAL=loopback
@@ -109,13 +110,52 @@ source /usr/local/cdoCompletion.bash
 
 
 * [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
+> ./configure --prefix=/usr/local/ --enable-hdf5 --enable-pnetcdf --enable-curl
+
 * [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
+> ./configure --prefix=/usr/local 
+
 * [NetCDF-CXX](https://github.com/Unidata/netcdf-cxx4/releases/)
+> ./configure --prefix=/usr/local 
+
 * [jasper](https://github.com/jasper-software/jasper/releases)
+mkdir build1
+cd build1
+cmake -H="path_to_source" -B="path_to_build" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="path_to_install"
+cmake -H="../" -B="./" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="/usr/local"
+
+
 * [libaec](https://github.com/MathisRosenhauer/libaec/releases)
+mkdir build
+cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
+* [libpng](https://sourceforge.net/projects/libpng/files/)
+> ./configure --prefix=/usr/local 
+
+
 * [PROJ9](https://proj.org/en/stable/download.html)
-* [udunits](https://github.com/Unidata/UDUNITS-2/tags)
+mkdir build
+cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
+* [udunits](https://downloads.unidata.ucar.edu/udunits/)
+./configure --prefix=/usr/local
+
+* [eccodes](https://confluence.ecmwf.int/display/ECC/ecCodes+installation)
+mkdir build
+cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
+* [Magics](https://confluence.ecmwf.int/display/MAGP)
+mkdir build
+cd build
+cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
 * [fcm](https://metomi.github.io/fcm/doc/installation/)
+untar gz file and the just copy the content of the untar folder to the path you like (in my case in /et/fcm)
+beware to copy just the file in the untar folder (just the contents from ./fcm2013.xx.xx/*, not the untared folder ./fcm2013.xx.xx
+
 * [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
 * [nco](https://nco.sourceforge.net/#Source)
 
