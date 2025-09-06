@@ -73,8 +73,9 @@ yum update -y
 
 5) install extra libs for scientific requirements
 
-* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs openmpi openmpi-devel gcc-c++ cmake sqlite sqlite-devel libtiff libtiff-devel curl curl-devel libxml2 libxml2-devel jasper expat expat-devel libpng libpng-devel pango pango-devel numpy openmpi openmpi-devel
-* add this lines in your account .bash_profile file or in /etc/profile for the system
+* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs antlr-tool libdap libdap-devel bison flex gsl gsl-devel blosc blosc-devel gcc-c++ cmake sqlite sqlite-devel libtiff libtiff-devel curl curl-devel fftw fftw-devel libuuid-devel libuuid libxml2 libxml2-devel jasper expat expat-devel libpng libpng-devel pango pango-devel numpy openmpi openmpi-devel
+
+add this lines in your account .bash_profile file or in /etc/profile for the system
 
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64/:/usr/lib64/:/usr/lib/:/usr/lib64/openmpi/lib/
 export PATH=$PATH:/usr/lib64/openmpi/bin:/usr/bin/:/etc/fcm/bin:/usr/local/bin:/etc/rose/bin
@@ -157,7 +158,9 @@ untar gz file and the just copy the content of the untar folder to the path you 
 beware to copy just the file in the untar folder (just the contents from ./fcm2013.xx.xx/*, not the untared folder ./fcm2013.xx.xx
 
 * [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
-* [nco](https://nco.sourceforge.net/#Source)
+/configure --prefix=/usr/local --with-szlib=/usr/local --with-hdf5=/usr/local --with-netcdf=/usr/local --with-udunits2=/usr/local  --with-eccodes=/usr/local --with-proj=/usr/local --with-curl=/usr  --with-magics=/usr/local --with-libxml2=/usr --with-fftw3 --with-util-linux-uuid
 
+* [nco](https://nco.sourceforge.net/#Source)
+./configure --prefix=/usr/local
 
 
