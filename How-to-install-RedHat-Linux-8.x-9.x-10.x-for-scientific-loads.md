@@ -63,15 +63,12 @@ So, you can use [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/lates
 3) enable codeready repo for extra scientific libs
 ```
 sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
-
 sudo yum update -y
-
 ```
 
 4) install extra repo from fedora project EPEL RELEASE Repo
 ```
 sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
-
 sudo yum update -y
 ```
 5) install extra libs for scientific requirements
@@ -107,9 +104,7 @@ source /usr/local/cdoCompletion.bash
 * [szip](https://docs.hdfgroup.org/archive/support/doc_resource/SZIP/index.html)
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
 
@@ -117,56 +112,43 @@ sudo make install
 
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
 
 * [HDF5 Group](https://www.hdfgroup.org/download-hdf5/source-code/)
 ```
 ./configure --prefix=/usr/local --enable-parallel --enable-hl --enable-fortran --with-zlib=/usr/local --with-szlib=/usr/local
-
 make
-
 sudo make install
 ```
 
 * [pnetcdf](https://parallel-netcdf.github.io/)
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
-
 
 * [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
 
 ```
 ./configure --prefix=/usr/local/ --enable-hdf5 --enable-pnetcdf --enable-curl
-
 make
-
 sudo make install
 ```
 
 * [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
 
 * [NetCDF-CXX](https://github.com/Unidata/netcdf-cxx4/releases/)
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
 
@@ -174,49 +156,34 @@ sudo make install
 
 ```
 mkdir build1
-
 cd build1
-
 cmake -H="path_to_source" -B="path_to_build" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="path_to_install"
-
 cmake -H="../" -B="./" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="/usr/local"
-
 make
-
 sudo make install
 ```
-
 
 * [libaec](https://github.com/MathisRosenhauer/libaec/releases)
 ```
 mkdir build
-
 cd build
-
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
-
 make
-
 sudo make install
 ```
 
 * [libpng](https://sourceforge.net/projects/libpng/files/)
 ```
 ./configure --prefix=/usr/local 
-
 make
 make install
 ```
 
-
 * [PROJ9](https://proj.org/en/stable/download.html)
 ```
 mkdir build
-
 cd build
-
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
-
 make
 sudo make install
 ```
@@ -226,15 +193,12 @@ sudo make install
 ./configure --prefix=/usr/local
 make
 sudo make install
-
+```
 * [eccodes](https://confluence.ecmwf.int/display/ECC/ecCodes+installation)
 ```
 mkdir build
-
 cd build
-
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
-
 make
 sudo make install
 ```
@@ -242,16 +206,11 @@ sudo make install
 * [Magics](https://confluence.ecmwf.int/display/MAGP)
 ```
 mkdir build
-
 cd build
-
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
-
 make
-
 make install
 ```
-
 
 * [fcm](https://metomi.github.io/fcm/doc/installation/)
 
@@ -261,18 +220,14 @@ beware to copy just the file in the untar folder (just the contents from `./fcm2
 * [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
 ```
 ./configure --prefix=/usr/local --with-szlib=/usr/local --with-hdf5=/usr/local --with-netcdf=/usr/local --with-udunits2=/usr/local  --with-eccodes=/usr/local --with-proj=/usr/local --with-curl=/usr  --with-magics=/usr/local --with-libxml2=/usr --with-fftw3 --with-util-linux-uuid
-
 make
-
 sudo make install
 ```
 
 * [nco](https://nco.sourceforge.net/#Source)
 ```
 ./configure --prefix=/usr/local
-
 make
-
 sudo make install
 ```
 
