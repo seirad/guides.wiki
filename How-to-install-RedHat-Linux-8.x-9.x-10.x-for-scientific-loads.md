@@ -95,7 +95,7 @@ export FFLAGS="-w -fallow-argument-mismatch"
 export DIR_DCW=/etc/dcw-gmt
 export PSM3_HAL=loopback
 export PSM3_DEVICES='self,shm'
-source /usr/local/cdoCompletion.bash
+
 ```
 
 
