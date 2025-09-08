@@ -54,29 +54,36 @@ So, you can use [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/lates
 
 1) register the system with your RedHat Developer Subscription, as root user or using sudo type: 
 
-sudo subscription-manager register --username <username> --password <password> 
+`sudo subscription-manager register --username <username> --password <password> `
 
 2) update the system 
 
-sudo yum update -y
+`sudo yum update -y`
 
 3) enable codeready repo for extra scientific libs
-subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
+```
+sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
 
-yum update -y
+sudo yum update -y
+
+```
 
 4) install extra repo from fedora project EPEL RELEASE Repo
+```
+sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
 
-yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
-
-yum update -y
-
+sudo yum update -y
+```
 5) install extra libs for scientific requirements
 
-* yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils autofs antlr-tool libdap libdap-devel bison flex gsl gsl-devel blosc blosc-devel gcc-c++ cmake sqlite sqlite-devel libtiff libtiff-devel curl curl-devel fftw fftw-devel libuuid-devel libuuid libxml2 libxml2-devel jasper expat expat-devel libpng libpng-devel pango pango-devel numpy libfl-static openmpi openmpi-devel
+```
+sudo yum install realmd oddjob-mkhomedir oddjob samba-winbind-clients samba-winbind samba-common-tools samba-winbind-krb5-locator samba firewall-config gnome-tweak-tool cifs-utils \
+autofs antlr-tool libdap libdap-devel bison flex gsl gsl-devel blosc blosc-devel gcc-c++ cmake sqlite sqlite-devel libtiff libtiff-devel curl curl-devel fftw fftw-devel libuuid-devel \
+libuuid libxml2 libxml2-devel jasper expat expat-devel libpng libpng-devel pango pango-devel flex-devel libfabric numpy libfl-static openmpi openmpi-devel
+```
+add this lines in your account ` .bash_profile `  file or in ` /etc/profile` for the system
 
-add this lines in your account .bash_profile file or in /etc/profile for the system
-
+```
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64/:/usr/lib64/:/usr/lib/:/usr/lib64/openmpi/lib/
 export PATH=$PATH:/usr/lib64/openmpi/bin:/usr/bin/:/etc/fcm/bin:/usr/local/bin:/etc/rose/bin
 export CC=mpicc
@@ -92,75 +99,181 @@ export DIR_DCW=/etc/dcw-gmt
 export PSM3_HAL=loopback
 export PSM3_DEVICES='self,shm'
 source /usr/local/cdoCompletion.bash
-
+```
 
 
 6) Install the scientific Libraries that you need:
 
 * [szip](https://docs.hdfgroup.org/archive/support/doc_resource/SZIP/index.html)
-> ./configure --prefix=/usr/local
+```
+./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 * [zlib](https://zlib.net/)
-> ./configure --prefix=/usr/local
+
+```
+./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 * [HDF5 Group](https://www.hdfgroup.org/download-hdf5/source-code/)
-> ./configure --prefix=/usr/local --enable-parallel --enable-hl --enable-fortran --with-zlib=/usr/local --with-szlib=/usr/local
+```
+./configure --prefix=/usr/local --enable-parallel --enable-hl --enable-fortran --with-zlib=/usr/local --with-szlib=/usr/local
+
+make
+
+sudo make install
+```
 
 * [pnetcdf](https://parallel-netcdf.github.io/)
-> ./configure --prefix=/usr/local
+```
+./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 
 * [NetCDF-C](https://github.com/Unidata/netcdf-c/releases/tag/v4.9.3)
-> ./configure --prefix=/usr/local/ --enable-hdf5 --enable-pnetcdf --enable-curl
+
+```
+./configure --prefix=/usr/local/ --enable-hdf5 --enable-pnetcdf --enable-curl
+
+make
+
+sudo make install
+```
 
 * [NetCDF-Fortran](https://github.com/Unidata/netcdf-fortran/releases)
-> ./configure --prefix=/usr/local 
+```
+./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 * [NetCDF-CXX](https://github.com/Unidata/netcdf-cxx4/releases/)
-> ./configure --prefix=/usr/local 
+```
+./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 * [jasper](https://github.com/jasper-software/jasper/releases)
+
+```
 mkdir build1
+
 cd build1
+
 cmake -H="path_to_source" -B="path_to_build" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="path_to_install"
+
 cmake -H="../" -B="./" -DALLOW_IN_SOURCE_BUILD=TRUE -DCMAKE_INSTALL_PREFIX="/usr/local"
+
+make
+
+sudo make install
+```
 
 
 * [libaec](https://github.com/MathisRosenhauer/libaec/releases)
+```
 mkdir build
+
 cd build
+
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
 
+make
+
+sudo make install
+```
+
 * [libpng](https://sourceforge.net/projects/libpng/files/)
-> ./configure --prefix=/usr/local 
+```
+./configure --prefix=/usr/local 
+
+make
+make install
+```
 
 
 * [PROJ9](https://proj.org/en/stable/download.html)
+```
 mkdir build
+
 cd build
+
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
+make
+sudo make install
+```
 
 * [udunits](https://downloads.unidata.ucar.edu/udunits/)
+```
 ./configure --prefix=/usr/local
+make
+sudo make install
 
 * [eccodes](https://confluence.ecmwf.int/display/ECC/ecCodes+installation)
+```
 mkdir build
+
 cd build
+
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
+
+make
+sudo make install
+```
 
 * [Magics](https://confluence.ecmwf.int/display/MAGP)
+```
 mkdir build
+
 cd build
+
 cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
 
+make
+
+make install
+```
+
+
 * [fcm](https://metomi.github.io/fcm/doc/installation/)
+
 untar gz file and the just copy the content of the untar folder to the path you like (in my case in /et/fcm)
-beware to copy just the file in the untar folder (just the contents from ./fcm2013.xx.xx/*, not the untared folder ./fcm2013.xx.xx
+beware to copy just the file in the untar folder (just the contents from `./fcm2013.xx.xx/*`, not the untared folder `./fcm2013.xx.xx`
 
 * [cdo](https://code.mpimet.mpg.de/projects/cdo/files)
-/configure --prefix=/usr/local --with-szlib=/usr/local --with-hdf5=/usr/local --with-netcdf=/usr/local --with-udunits2=/usr/local  --with-eccodes=/usr/local --with-proj=/usr/local --with-curl=/usr  --with-magics=/usr/local --with-libxml2=/usr --with-fftw3 --with-util-linux-uuid
+```
+./configure --prefix=/usr/local --with-szlib=/usr/local --with-hdf5=/usr/local --with-netcdf=/usr/local --with-udunits2=/usr/local  --with-eccodes=/usr/local --with-proj=/usr/local --with-curl=/usr  --with-magics=/usr/local --with-libxml2=/usr --with-fftw3 --with-util-linux-uuid
+
+make
+
+sudo make install
+```
 
 * [nco](https://nco.sourceforge.net/#Source)
+```
 ./configure --prefix=/usr/local
+
+make
+
+sudo make install
+```
 
 
