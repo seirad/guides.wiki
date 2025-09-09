@@ -61,13 +61,13 @@ use option 34 & 1
 Check in `log.compile` if there is any error. If build completed successfully, then proceed to install WPS
 
 Download [WPS](https://github.com/wrf-model/WPS/releases)
-WPS compilation needs to use the path o WRF model
+compilation needs to use the path o WRF model
 so edit `/etc/profile` or the `~/.bash_profile` and insert these lines:
 
-`
+```
 export FLEX_LIB_DIR=/usr/lib64
 export WRF_DIR=/path/to/wrf/code/WRFV4.7.1
-`
+```
 `./configure --build-grib2-libs `
 
 `./compile >& log.compile`
